@@ -1,0 +1,135 @@
+.header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.tagline {
+  color: var(--secondary);
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.header h2 {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.header p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+}
+
+.timeline::after {
+  content: '';
+  position: absolute;
+  top: 50px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--border);
+  z-index: -1;
+}
+
+.stepCard {
+  flex: 1;
+  background-color: var(--white);
+  padding: 40px 25px;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  position: relative;
+  transition: var(--transition);
+}
+
+.stepCard:hover {
+  transform: translateY(-10px);
+  border-color: var(--secondary);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.number {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  background-color: var(--secondary);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 1.1rem;
+  border: 4px solid var(--white);
+}
+
+.iconBox {
+  width: 70px;
+  height: 70px;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin: 0 auto 25px;
+  transition: var(--transition);
+}
+
+.stepCard:hover .iconBox {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.stepCard h3 {
+  font-size: 1.25rem;
+  color: var(--primary);
+  margin-bottom: 15px;
+  font-family: var(--font-heading);
+}
+
+.stepCard p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 1200px) {
+  .timeline {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .timeline::after {
+    display: none;
+  }
+  
+  .stepCard {
+    flex: 0 0 300px;
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header h2 {
+    font-size: 2.2rem;
+  }
+  
+  .stepCard {
+    flex: 1 1 100%;
+  }
+}

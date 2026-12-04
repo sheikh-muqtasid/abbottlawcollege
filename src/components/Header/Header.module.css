@@ -1,0 +1,424 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+.topBar {
+  background-color: var(--primary);
+  color: var(--white);
+  padding: 8px 0;
+  font-size: 0.85rem;
+  transition: var(--transition);
+}
+
+.topBarContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.contactInfo {
+  display: flex;
+  gap: 20px;
+}
+
+.contactInfo a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.9;
+}
+
+.contactInfo a:hover {
+  opacity: 1;
+}
+
+.socialLinks {
+  display: flex;
+  gap: 15px;
+}
+
+.socialLinks a {
+  opacity: 0.8;
+}
+
+.socialLinks a:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.navbar {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  transition: var(--transition);
+}
+
+.navContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+.header.scrolled .topBar {
+  margin-top: -40px;
+  opacity: 0;
+}
+
+.header.scrolled .navbar {
+  padding: 10px 0;
+  box-shadow: 0 10px 30px rgba(10, 34, 64, 0.1), 0 2px 0 var(--secondary);
+}
+
+.navbarContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logoImage {
+  width: auto;
+  height: 60px;
+  object-fit: contain;
+  transition: var(--transition);
+}
+
+.logoBranding {
+  display: flex;
+  flex-direction: column;
+  margin-left: 12px;
+  border-left: 2px solid var(--secondary);
+  padding-left: 12px;
+}
+
+.header.scrolled .logoImage {
+  height: 50px;
+}
+
+.logoText {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+  letter-spacing: 0.5px;
+  font-family: var(--font-heading);
+}
+
+.logoSubText {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--secondary);
+  letter-spacing: 1.5px;
+  margin-top: 2px;
+}
+@media (max-width: 1200px) {
+  .logoText {
+    font-size: 1.1rem;
+  }
+  .logoSubText {
+    font-size: 0.55rem;
+  }
+}
+
+.navLinks {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.navLinks a {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--text-main);
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.navLinks a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2.5px;
+  background-color: var(--secondary);
+  transition: var(--transition);
+}
+
+.navLinks a:hover,
+.navLinks a.active {
+  color: var(--primary);
+}
+
+.navLinks a:hover::after,
+.navLinks a.active::after {
+  width: 100%;
+}
+
+/* Dropdown Styles */
+.dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.dropdownTrigger {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+  height: 100%;
+  padding: 10px 0;
+  white-space: nowrap;
+  position: relative;
+}
+
+.dropdownTrigger::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2.5px;
+  background-color: var(--secondary);
+  transition: var(--transition);
+}
+
+.dropdown:hover .dropdownTrigger,
+.dropdownTrigger.activeDropdown {
+  color: var(--primary);
+}
+
+.dropdown:hover .dropdownTrigger::after,
+.dropdownTrigger.activeDropdown::after {
+  width: 100%;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--white);
+  min-width: 180px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 10px 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  z-index: 1001;
+  border: 1px solid var(--border);
+}
+
+.dropdown:hover .dropdownMenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdownMenu li {
+  list-style: none;
+}
+
+.dropdownMenu a {
+  display: block;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-main);
+  transition: var(--transition);
+}
+
+.dropdownMenu a:hover {
+  background-color: #f8fafc;
+  color: var(--primary);
+  padding-left: 25px;
+}
+
+.dropdownMenu a.active {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+  border-left: 3px solid var(--secondary);
+}
+
+.dropdownMenu a::after {
+  display: none;
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobileMenuBtn {
+  display: none;
+  color: var(--primary);
+}
+
+.mobileMenu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 80%;
+  height: 100vh;
+  background-color: var(--white);
+  z-index: 999;
+  padding: 80px 30px;
+  transition: transform 0.4s ease;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+}
+
+.mobileMenu.open {
+  right: 0;
+}
+
+.mobileNavLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.mobileNavLinks a {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary);
+  display: inline-block;
+  padding: 4px 0;
+}
+
+.mobileNavLinks a.active {
+  color: var(--secondary-dark);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 3px;
+}
+
+.mobileApply {
+  margin-top: 20px;
+}
+
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 998;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.backdrop.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (max-width: 992px) {
+  .navbar {
+    padding: 10px 0;
+  }
+
+  .logoImage {
+    height: 45px;
+  }
+
+  .logoBranding {
+    margin-left: 8px;
+    padding-left: 8px;
+  }
+
+  .logoText {
+    font-size: 1rem;
+  }
+
+  .logoSubText {
+    font-size: 0.5rem;
+    letter-spacing: 1px;
+  }
+
+  .navLinks {
+    display: none;
+  }
+
+  .mobileMenuBtn {
+    display: block;
+  }
+
+  .contactInfo span {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .topBar {
+    padding: 4px 0;
+  }
+  
+  .logoImage {
+    height: 35px;
+  }
+
+  .logoBranding {
+    display: flex;
+    margin-left: 6px;
+    padding-left: 6px;
+    border-left-width: 1px;
+  }
+
+  .logoText {
+    font-size: 0.8rem;
+  }
+
+  .logoSubText {
+    font-size: 0.45rem;
+    letter-spacing: 0.5px;
+  }
+
+  .navActions .btn-secondary {
+    padding: 6px 10px;
+    font-size: 0.7rem;
+    white-space: nowrap;
+    border-radius: 4px;
+    line-height: 1;
+    min-width: fit-content;
+  }
+
+  .navActions {
+    gap: 5px;
+    display: flex;
+    align-items: center;
+  }
+}

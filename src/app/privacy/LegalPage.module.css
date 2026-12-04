@@ -1,0 +1,244 @@
+.legalWrapper {
+  background-color: #fafbfd;
+  min-height: 100vh;
+}
+
+.contentSection {
+  padding: 60px 0 90px;
+}
+
+.legalLayout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Sticky Table of Contents */
+.tableOfContents {
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  padding: 24px;
+  position: sticky;
+  top: 100px;
+  box-shadow: 0 4px 16px rgba(10, 34, 64, 0.04);
+}
+
+.tocTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary, #0a2240);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.tocList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tocLink {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-muted, #475569);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  line-height: 1.4;
+}
+
+.tocLink:hover {
+  color: var(--primary, #0a2240);
+  background-color: #ebf2fa;
+  transform: translateX(3px);
+}
+
+.relatedBox {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.relatedBox p {
+  font-size: 0.85rem;
+  color: var(--text-muted, #64748b);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.relatedLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: #0a2240;
+  font-weight: 600;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.relatedLink:hover {
+  color: #f4b41a;
+}
+
+/* Document Article */
+.document {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 44px 48px;
+  box-shadow: 0 4px 20px rgba(10, 34, 64, 0.04);
+}
+
+.docMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #ebf2fa;
+  color: #0a2240;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.lastUpdated {
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.sectionBlock {
+  margin-bottom: 40px;
+  scroll-margin-top: 110px;
+}
+
+.sectionBlock:last-child {
+  margin-bottom: 0;
+}
+
+.sectionBlock h2 {
+  font-size: 1.5rem;
+  color: var(--primary, #0a2240);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f1f5f9;
+  font-family: var(--font-heading, serif);
+}
+
+.sectionBlock h3 {
+  font-size: 1.15rem;
+  color: #1e293b;
+  margin: 18px 0 10px;
+  font-family: var(--font-heading, serif);
+}
+
+.sectionBlock p {
+  color: #334155;
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+
+.sectionBlock ul,
+.sectionBlock ol {
+  margin: 14px 0 18px 24px;
+  color: #334155;
+  line-height: 1.8;
+}
+
+.sectionBlock li {
+  margin-bottom: 8px;
+}
+
+.highlightBox {
+  background-color: #f8fafc;
+  border-left: 4px solid var(--primary, #0a2240);
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  margin: 18px 0;
+}
+
+.highlightBox p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #1e293b;
+}
+
+.contactCard {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 16px;
+}
+
+.contactCard h3 {
+  margin-top: 0;
+  color: #0a2240;
+}
+
+.contactCard ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.contactCard li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+.contactCard a {
+  color: #0a2240;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.contactCard a:hover {
+  color: #d4960b;
+}
+
+@media (max-width: 992px) {
+  .legalLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .tableOfContents {
+    position: static;
+    top: auto;
+  }
+
+  .document {
+    padding: 30px 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sectionBlock h2 {
+    font-size: 1.3rem;
+  }
+
+  .document {
+    padding: 24px 16px;
+  }
+}

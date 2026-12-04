@@ -1,0 +1,70 @@
+.deadlinesSection {
+  background-color: var(--white);
+}
+
+.header h2 {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 40px;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border);
+}
+
+.deadlineTable {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--white);
+  min-width: 600px;
+}
+
+.deadlineTable th {
+  background-color: var(--secondary);
+  color: var(--white);
+  text-align: left;
+  padding: 20px 24px;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.deadlineTable td {
+  padding: 18px 24px;
+  border-bottom: 1px solid #f0f0f0;
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+.eventName {
+  font-weight: 700;
+  color: var(--primary) !important;
+}
+
+.deadlineTable tr:last-child td {
+  border-bottom: none;
+}
+
+.deadlineTable tr:hover td {
+  background-color: #fcfcfc;
+}
+
+.disclaimer {
+  margin-top: 30px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-style: italic;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 768px) {
+  .header h2 {
+    font-size: 2rem;
+  }
+}

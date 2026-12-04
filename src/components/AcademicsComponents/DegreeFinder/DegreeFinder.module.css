@@ -1,0 +1,84 @@
+.degreeFinder {
+  margin-top: -80px;
+  position: relative;
+  z-index: 10;
+}
+
+.finderCard {
+  background-color: var(--white);
+  padding: 50px;
+  border-radius: 20px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+  margin-bottom: 35px;
+  text-align: center;
+}
+
+.header h2 {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.header p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.inputGroup, .selectGroup {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  position: absolute;
+  left: 20px;
+  color: var(--primary);
+  opacity: 0.6;
+}
+
+.inputGroup input, .selectGroup select {
+  width: 100%;
+  padding: 18px 20px 18px 55px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  transition: var(--transition);
+}
+
+.inputGroup input:focus, .selectGroup select:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.1);
+}
+
+.selectGroup select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  background-size: 20px;
+}
+
+@media (max-width: 992px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .finderCard {
+    padding: 30px 20px;
+  }
+}

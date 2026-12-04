@@ -1,0 +1,207 @@
+.programsDetailedSection {
+  padding: 60px 0 100px;
+  background-color: #ffffff;
+}
+
+.overviewBlock {
+  max-width: 980px;
+  margin: 0 auto 90px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.tagline {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #0c4a6e;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.header h2 {
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.lead {
+  font-size: 1.1rem;
+  color: #475569;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 14px auto 0;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: #64748b;
+  max-width: 650px;
+  margin: 12px auto 0;
+  line-height: 1.6;
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.detailCard {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 32px 24px;
+  transition: all 0.3s ease;
+}
+
+.detailCard:hover {
+  transform: translateY(-4px);
+  border-color: #0c4a6e;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(12, 74, 110, 0.07);
+}
+
+.detailIcon {
+  width: 48px;
+  height: 48px;
+  background: #e0f2fe;
+  color: #0369a1;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.detailCard h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.detailCard p {
+  font-size: 0.92rem;
+  color: #64748b;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Methodology */
+.methodologyBlock {
+  max-width: 980px;
+  margin: 0 auto 90px;
+}
+
+.methodologyCard {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border: 1px solid #bae6fd;
+  border-radius: 20px;
+  padding: 44px;
+}
+
+.methodologyHeader h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #0c4a6e;
+  margin-bottom: 18px;
+}
+
+.methodologyBody p {
+  font-size: 1.05rem;
+  color: #334155;
+  line-height: 1.75;
+  margin-bottom: 16px;
+}
+
+.methodologyBody p:last-child {
+  margin-bottom: 0;
+}
+
+.methodologyFooter {
+  margin-top: 28px;
+}
+
+/* FAQs */
+.faqBlock {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.faqAccordion {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.faqItem {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.faqItemOpen {
+  border-color: #0c4a6e;
+  box-shadow: 0 4px 15px rgba(12, 74, 110, 0.06);
+}
+
+.faqQuestion {
+  width: 100%;
+  padding: 22px 24px;
+  background: none;
+  border: none;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.faqQuestion:hover {
+  color: #0c4a6e;
+}
+
+.faqChevron {
+  color: #0c4a6e;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.faqChevronRotate {
+  transform: rotate(180deg);
+}
+
+.faqAnswer {
+  overflow: hidden;
+  padding: 0 24px 22px;
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.faqAnswer p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .methodologyCard {
+    padding: 28px 20px;
+  }
+  .header h2 {
+    font-size: 1.85rem;
+  }
+}

@@ -1,0 +1,137 @@
+.aboutWrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.imageSide {
+  position: relative;
+  z-index: 5;
+}
+
+.imageContainer {
+  position: relative;
+  height: 600px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+}
+
+.mainImg {
+  object-fit: cover;
+}
+
+.experienceBadge {
+  position: absolute;
+  bottom: 40px;
+  right: -25px;
+  background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+  color: #061529;
+  padding: 24px 32px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  z-index: 10;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.experienceBadge span {
+  display: block;
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.experienceBadge p {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.tagline {
+  color: var(--secondary);
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.contentSide h2 {
+  font-size: 3.5rem;
+  color: var(--primary);
+  margin-bottom: 25px;
+  line-height: 1.2;
+}
+
+.description {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.features li {
+  display: flex;
+  gap: 20px;
+}
+
+.icon {
+  color: var(--secondary);
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.features h4 {
+  font-size: 1.2rem;
+  color: var(--primary);
+  margin-bottom: 5px;
+}
+
+.features p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 1200px) {
+  .aboutWrapper {
+    gap: 40px;
+  }
+  
+  .contentSide h2 {
+    font-size: 2.8rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .aboutWrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .imageSide {
+    order: 2;
+  }
+
+  .experienceBadge {
+    right: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .contentSide h2 {
+    font-size: 2.2rem;
+  }
+}

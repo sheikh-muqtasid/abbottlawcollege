@@ -1,0 +1,465 @@
+.filterBar {
+  margin-bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+}
+
+.searchBox {
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchBox svg {
+  position: absolute;
+  left: 20px;
+  color: var(--primary);
+  opacity: 0.6;
+}
+
+.searchBox input {
+  width: 100%;
+  padding: 18px 20px 18px 55px;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  font-size: 1rem;
+  outline: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: var(--transition);
+}
+
+.searchBox input:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 10px 40px rgba(197, 160, 89, 0.1);
+}
+
+.deptFilters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.deptBtn {
+  padding: 10px 25px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  background: var(--white);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.deptBtn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.deptBtn.active {
+  background-color: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+}
+
+/* ==========================================================================
+   Executive Leaders Cards (Clean 3-Card Layout)
+   ========================================================================== */
+
+.leadershipWrapper {
+  margin-bottom: 50px;
+}
+
+.sectionSubtitle {
+  font-size: 1.6rem;
+  color: var(--primary);
+  margin-bottom: 24px;
+  font-family: var(--font-heading);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sectionSubtitle::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(10, 34, 64, 0.15), transparent);
+}
+
+.leadersGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.leaderCard {
+  background: var(--white);
+  border-radius: 20px;
+  border: 1px solid rgba(10, 34, 64, 0.08);
+  box-shadow: 0 10px 30px -5px rgba(10, 34, 64, 0.06);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), 
+              box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1), 
+              border-color 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .leaderCard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 45px -10px rgba(10, 34, 64, 0.16);
+    border-color: rgba(244, 180, 26, 0.45);
+  }
+
+  .leaderCard:hover .leaderImage {
+    transform: scale(1.05);
+  }
+}
+
+.leaderImageContainer {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  background: #0a2240;
+  overflow: hidden;
+}
+
+.leaderImage {
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.leaderImageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 21, 41, 0.45) 0%, rgba(6, 21, 41, 0.04) 40%, transparent 100%);
+  pointer-events: none;
+}
+
+.leaderCardBody {
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--white);
+}
+
+.leaderName {
+  font-size: 1.4rem;
+  color: var(--primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Standard Faculty Grid
+   ========================================================================== */
+
+.facultySectionWrapper {
+  margin-top: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.card {
+  background-color: var(--white);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+  border-color: var(--secondary);
+}
+
+.imageWrapper {
+  position: relative;
+  height: 320px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0a2240 0%, #1e3a8a 100%);
+}
+
+.avatarPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0a2240 0%, #061529 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary);
+}
+
+.avatarIcon {
+  opacity: 0.85;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .avatarIcon {
+  transform: scale(1.1);
+  color: var(--white);
+}
+
+.image {
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.05);
+}
+
+.info {
+  padding: 25px;
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dept {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.info h3 {
+  font-size: 1.3rem;
+  color: var(--primary);
+  margin-bottom: 6px;
+  font-family: var(--font-heading);
+  min-height: 2.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.3;
+}
+
+.title {
+  font-size: 0.95rem;
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.education {
+  font-size: 0.85rem;
+  color: #0369a1;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.experience {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.bioText {
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.5;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.specialization {
+  background-color: var(--bg-light);
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 0;
+  width: 100%;
+  font-size: 0.85rem;
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.specialization strong {
+  display: block;
+  color: var(--primary);
+  margin-bottom: 5px;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 60px 20px;
+  background: #f8fafc;
+  border-radius: 16px;
+  border: 1px dashed var(--border);
+  margin: 30px 0;
+}
+
+.emptyState h3 {
+  color: var(--primary);
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+.emptyState p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1199px) {
+  .leadersGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .leaderImageContainer {
+    height: 320px;
+  }
+
+  .leaderCardBody {
+    padding: 18px 14px;
+  }
+
+  .leaderName {
+    font-size: 1.25rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 991px) {
+  .leadersGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .leaderImageContainer {
+    height: 260px;
+  }
+
+  .leaderCardBody {
+    padding: 16px 10px;
+  }
+
+  .leaderName {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .leadersGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .leaderCard {
+    border-radius: 14px;
+  }
+
+  .leaderImageContainer {
+    height: 200px;
+  }
+
+  .leaderCardBody {
+    padding: 12px 6px;
+  }
+
+  .leaderName {
+    font-size: 0.9rem;
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .imageWrapper {
+    height: 400px;
+  }
+}
+
+@media (max-width: 575px) {
+  .leadersGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .leaderCard {
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(10, 34, 64, 0.08);
+  }
+
+  .leaderImageContainer {
+    height: 150px;
+  }
+
+  .leaderCardBody {
+    padding: 10px 4px;
+  }
+
+  .leaderName {
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 379px) {
+  .leadersGrid {
+    gap: 6px;
+  }
+
+  .leaderCard {
+    border-radius: 10px;
+  }
+
+  .leaderImageContainer {
+    height: 120px;
+  }
+
+  .leaderCardBody {
+    padding: 8px 3px;
+  }
+
+  .leaderName {
+    font-size: 0.68rem;
+    line-height: 1.15;
+  }
+}

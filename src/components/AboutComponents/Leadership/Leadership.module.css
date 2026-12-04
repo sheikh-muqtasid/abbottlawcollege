@@ -1,0 +1,738 @@
+.leadershipSection {
+  background-color: var(--bg-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.mainTitle {
+  font-size: 2.75rem;
+  color: var(--primary);
+  margin-top: 14px;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.subHeader {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* 3 Cards Always in One Row on All Screens (Desktop, Tablet & Mobile) */
+.leadersGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  align-items: stretch;
+  width: 100%;
+}
+
+/* Individual Card Styling */
+.leaderCard {
+  background: var(--white);
+  border-radius: 20px;
+  border: 1px solid rgba(10, 34, 64, 0.08);
+  box-shadow: 0 10px 30px -5px rgba(10, 34, 64, 0.06);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), 
+              box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1), 
+              border-color 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .leaderCard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 45px -10px rgba(10, 34, 64, 0.16);
+    border-color: rgba(244, 180, 26, 0.45);
+  }
+
+  .leaderCard:hover .image {
+    transform: scale(1.05);
+  }
+}
+
+.leaderCard:focus-visible {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(244, 180, 26, 0.35);
+}
+
+.leaderCard:active {
+  transform: scale(0.98);
+}
+
+/* Card Top Image */
+.imageContainer {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  background: #0a2240;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 21, 41, 0.45) 0%, rgba(6, 21, 41, 0.04) 40%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Card Body Section */
+.cardBody {
+  padding: 24px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.leaderMeta {
+  margin-bottom: 16px;
+}
+
+.leaderName {
+  font-size: 1.45rem;
+  color: var(--primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Quote Box (Shown on larger screens) */
+.quoteBox {
+  background: #f8fafc;
+  border-left: 3px solid var(--secondary);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 16px;
+  margin-bottom: 22px;
+  flex-grow: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quoteIcon {
+  color: var(--secondary);
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+.excerptText {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Read More Action Button (Shown on larger screens) */
+.readMoreBtn {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  background: rgba(10, 34, 64, 0.05);
+  color: var(--primary);
+  border: 1px solid rgba(10, 34, 64, 0.12);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .readMoreBtn:hover {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(10, 34, 64, 0.2);
+  }
+
+  .readMoreBtn:hover .btnArrow {
+    transform: translateX(4px);
+  }
+}
+
+.readMoreBtn:active {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.btnArrow {
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+
+/* Modal Overlay & Dialog */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 21, 41, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modalDialog {
+  background: var(--white);
+  width: 100%;
+  max-width: 720px;
+  max-height: 88vh;
+  border-radius: 24px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.4);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.closeBtn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.closeBtn:hover {
+  background: var(--secondary);
+  color: var(--primary-dark);
+  border-color: var(--secondary);
+  transform: rotate(90deg);
+}
+
+/* Modal Header */
+.modalHeader {
+  padding: 28px 32px;
+  padding-right: 68px;
+  background: linear-gradient(135deg, #0a2240 0%, #061529 100%);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 2px solid var(--secondary);
+}
+
+.modalAvatarWrapper {
+  position: relative;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--secondary);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.modalAvatar {
+  object-fit: cover;
+}
+
+.modalHeaderInfo {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.modalRoleBadge {
+  display: inline-block;
+  background: rgba(244, 180, 26, 0.2);
+  color: var(--secondary);
+  border: 1px solid rgba(244, 180, 26, 0.4);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  margin-bottom: 6px;
+}
+
+.modalLeaderName {
+  font-size: 1.55rem;
+  color: var(--white);
+  font-family: var(--font-heading);
+  margin-bottom: 3px;
+  line-height: 1.2;
+}
+
+.modalRoleSub {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: normal;
+}
+
+/* Modal Content */
+.modalContent {
+  padding: 28px 34px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  flex-grow: 1;
+}
+
+.messageTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modalQuoteIcon {
+  color: var(--secondary);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.messageTitle {
+  font-size: 1.35rem;
+  color: var(--primary);
+  font-family: var(--font-heading);
+}
+
+.modalMessageText {
+  color: var(--text-main);
+  font-size: 1.02rem;
+  line-height: 1.75;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modalMessageText p {
+  color: #334155;
+}
+
+/* Modal Footer */
+.modalFooter {
+  padding: 20px 34px;
+  background: #f8fafc;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.modalSignature {
+  border-left: 3px solid var(--secondary);
+  padding-left: 14px;
+}
+
+.signatureName {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary);
+  font-family: var(--font-heading);
+}
+
+.signatureOrg {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.modalCloseActionBtn {
+  padding: 10px 22px;
+  background: var(--primary);
+  color: var(--white);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.modalCloseActionBtn:hover {
+  background: var(--primary-dark);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints - Preserving 3 in a Row Everywhere
+   ========================================================================== */
+
+/* Laptop & Medium Desktops (992px - 1199px) */
+@media (max-width: 1199px) {
+  .leadersGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .mainTitle {
+    font-size: 2.4rem;
+  }
+
+  .imageContainer {
+    height: 300px;
+  }
+
+  .cardBody {
+    padding: 20px 16px 22px;
+  }
+
+  .leaderName {
+    font-size: 1.3rem;
+  }
+
+  .quoteBox {
+    padding: 12px 14px;
+    margin-bottom: 18px;
+  }
+
+  .excerptText {
+    font-size: 0.88rem;
+  }
+}
+
+/* Tablets (768px - 991px) */
+@media (max-width: 991px) {
+  .header {
+    margin-bottom: 40px;
+  }
+
+  .mainTitle {
+    font-size: 2.2rem;
+  }
+
+  .subHeader {
+    font-size: 1.02rem;
+  }
+
+  .leadersGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .imageContainer {
+    height: 230px;
+  }
+
+  .cardBody {
+    padding: 16px 12px 18px;
+  }
+
+  .leaderMeta {
+    margin-bottom: 12px;
+  }
+
+  .leaderName {
+    font-size: 1.12rem;
+  }
+
+  .quoteBox {
+    padding: 10px 12px;
+    margin-bottom: 14px;
+  }
+
+  .excerptText {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .readMoreBtn {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+
+  .modalDialog {
+    max-width: 90vw;
+  }
+}
+
+/* Small Tablets / Phablets (576px - 767px) */
+@media (max-width: 767px) {
+  .header {
+    margin-bottom: 30px;
+  }
+
+  .mainTitle {
+    font-size: 1.85rem;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+
+  .subHeader {
+    font-size: 0.95rem;
+  }
+
+  .leadersGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .leaderCard {
+    border-radius: 14px;
+  }
+
+  .imageContainer {
+    height: 180px;
+  }
+
+  .cardBody {
+    padding: 12px 8px 14px;
+    text-align: center;
+  }
+
+  .leaderMeta {
+    margin-bottom: 0;
+  }
+
+  .leaderName {
+    font-size: 0.95rem;
+    line-height: 1.3;
+    word-break: normal;
+  }
+
+  /* Hide lengthy quotes & button on compact mobile view so cards stay neat in 1 row */
+  .quoteBox,
+  .readMoreBtn {
+    display: none;
+  }
+
+  /* Modal Adjustments */
+  .modalOverlay {
+    padding: 18px;
+  }
+
+  .modalDialog {
+    max-height: 90vh;
+    border-radius: 20px;
+  }
+
+  .modalHeader {
+    padding: 20px 22px;
+    padding-right: 60px;
+    gap: 16px;
+  }
+
+  .modalAvatarWrapper {
+    width: 64px;
+    height: 64px;
+  }
+
+  .modalLeaderName {
+    font-size: 1.35rem;
+  }
+
+  .modalContent {
+    padding: 22px 24px;
+  }
+
+  .modalMessageText {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    gap: 14px;
+  }
+
+  .modalFooter {
+    padding: 16px 24px;
+  }
+}
+
+/* Mobile Phones (380px - 575px) */
+@media (max-width: 575px) {
+  .header {
+    margin-bottom: 24px;
+  }
+
+  .mainTitle {
+    font-size: 1.6rem;
+    letter-spacing: -0.3px;
+  }
+
+  .subHeader {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .leadersGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .leaderCard {
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(10, 34, 64, 0.08);
+  }
+
+  .imageContainer {
+    height: 140px;
+  }
+
+  .cardBody {
+    padding: 8px 4px 10px;
+    text-align: center;
+  }
+
+  .leaderMeta {
+    margin-bottom: 0;
+  }
+
+  .leaderName {
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  /* Modal on Mobile */
+  .modalOverlay {
+    padding: 12px;
+  }
+
+  .modalDialog {
+    max-height: 92vh;
+    border-radius: 16px;
+    width: 100%;
+  }
+
+  .closeBtn {
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .modalHeader {
+    padding: 16px;
+    padding-right: 52px;
+    gap: 12px;
+  }
+
+  .modalAvatarWrapper {
+    width: 52px;
+    height: 52px;
+    border-width: 2px;
+  }
+
+  .modalRoleBadge {
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    margin-bottom: 4px;
+  }
+
+  .modalLeaderName {
+    font-size: 1.2rem;
+    margin-bottom: 2px;
+  }
+
+  .modalRoleSub {
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+
+  .modalContent {
+    padding: 18px 16px;
+  }
+
+  .messageTitleRow {
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+  }
+
+  .modalQuoteIcon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .messageTitle {
+    font-size: 1.15rem;
+  }
+
+  .modalMessageText {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    gap: 12px;
+  }
+
+  .modalFooter {
+    padding: 14px 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .modalSignature {
+    padding-left: 10px;
+  }
+
+  .signatureName {
+    font-size: 0.95rem;
+  }
+
+  .signatureOrg {
+    font-size: 0.74rem;
+  }
+
+  .modalCloseActionBtn {
+    width: 100%;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.88rem;
+  }
+}
+
+/* Extra Small Phones (< 380px) */
+@media (max-width: 379px) {
+  .mainTitle {
+    font-size: 1.4rem;
+  }
+
+  .leadersGrid {
+    gap: 6px;
+  }
+
+  .leaderCard {
+    border-radius: 10px;
+  }
+
+  .imageContainer {
+    height: 110px;
+  }
+
+  .cardBody {
+    padding: 6px 3px 8px;
+    text-align: center;
+  }
+
+  .leaderName {
+    font-size: 0.7rem;
+    line-height: 1.2;
+  }
+}

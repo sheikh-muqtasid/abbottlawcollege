@@ -1,0 +1,221 @@
+.sectionWrapper {
+  padding: 80px 0;
+  background-color: #f8fafc;
+}
+
+.scheduleBlock {
+  max-width: 940px;
+  margin: 0 auto 90px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.tagline {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #0c4a6e;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.header h2 {
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: #64748b;
+  max-width: 650px;
+  margin: 12px auto 0;
+  line-height: 1.6;
+}
+
+.timelineTableWrapper {
+  overflow-x: auto;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.scheduleTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.scheduleTable th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+  padding: 16px 22px;
+  border-bottom: 2px solid #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.scheduleTable td {
+  padding: 16px 22px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+.scheduleTable tr:last-child td {
+  border-bottom: none;
+}
+
+.scheduleTable tr:hover td {
+  background: #f8fafc;
+}
+
+.eventTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.eventIcon {
+  color: #0c4a6e;
+  flex-shrink: 0;
+}
+
+.dateCell {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.activeBadge {
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.upcomingBadge {
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* Fee Structure Grid */
+.feeBlock {
+  max-width: 940px;
+  margin: 0 auto;
+}
+
+.feeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.feeCard {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  padding: 36px 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.feeCardHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  color: #0c4a6e;
+}
+
+.feeCardHeader h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.frequency {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.feeList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.feeList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.feeList strong {
+  color: #0f172a;
+  font-size: 1rem;
+}
+
+.feeNotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  background: #f1f5f9;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.noteItem {
+  display: flex;
+  gap: 12px;
+}
+
+.noteIcon {
+  color: #0c4a6e;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.noteItem h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.noteItem p {
+  font-size: 0.88rem;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .header h2 {
+    font-size: 1.85rem;
+  }
+  .feeCard {
+    padding: 24px 18px;
+  }
+}

@@ -1,0 +1,361 @@
+.hero {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background-color: #061529;
+  display: flex;
+  align-items: center;
+}
+
+.ambientGlowPrimary {
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(10, 34, 64, 0.6) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ambientGlowSecondary {
+  position: absolute;
+  bottom: 15%;
+  right: 10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(244, 180, 26, 0.22) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+}
+
+.imageWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.mainImage {
+  object-fit: cover;
+  transition: transform 12s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.imageContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.bgSlide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  will-change: opacity, transform;
+}
+
+.contentArea {
+  position: relative;
+  min-height: 380px;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 21, 41, 0.94) 0%,
+    rgba(6, 21, 41, 0.78) 45%,
+    rgba(6, 21, 41, 0.45) 100%
+  );
+}
+
+.heroLayout {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 50px;
+  align-items: center;
+  padding-top: 60px;
+  position: relative;
+  z-index: 10;
+}
+
+.content {
+  color: var(--white);
+}
+
+.badgeWrapper {
+  margin-bottom: 24px;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(244, 180, 26, 0.4);
+  color: var(--secondary-light);
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.sparkleIcon {
+  color: var(--secondary);
+}
+
+.heroTitle {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  margin-bottom: 20px;
+  line-height: 1.15;
+  font-family: var(--font-heading);
+  color: #ffffff;
+  font-weight: 800;
+  text-shadow: 0 4px 25px rgba(0, 0, 0, 0.8);
+}
+
+.heroDescription {
+  font-size: 1.15rem;
+  margin-bottom: 36px;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 300;
+  max-width: 620px;
+  line-height: 1.7;
+}
+
+.ctaGroup {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.btnPrimaryHero {
+  padding: 14px 32px;
+  font-size: 1rem;
+}
+
+.btnSecondaryHero {
+  padding: 14px 32px;
+  font-size: 1rem;
+}
+
+.trustPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.trustPills span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+/* Right Side Floating Glass Cards */
+.highlightsColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.highlightGlassCard {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: 4px solid var(--secondary);
+  border-radius: 14px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.highlightGlassCard:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(197, 160, 89, 0.5);
+}
+
+.highlightIconWrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(197, 160, 89, 0.18);
+  color: var(--secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.highlightText h4 {
+  font-size: 1.1rem;
+  color: var(--white);
+  margin-bottom: 2px;
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.highlightText p {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+/* Controls & Indicators */
+.controls {
+  position: absolute;
+  bottom: 40px;
+  right: 50px;
+  display: flex;
+  gap: 12px;
+  z-index: 20;
+}
+
+.controlBtn {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  color: var(--white);
+  border-radius: 50%;
+  transition: var(--transition);
+}
+
+.controlBtn:hover {
+  background-color: var(--secondary);
+  color: var(--white);
+  border-color: var(--secondary);
+  transform: scale(1.08);
+}
+
+.indicators {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 20;
+}
+
+.indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+  transition: var(--transition);
+}
+
+.indicator.active {
+  background-color: var(--secondary);
+  width: 32px;
+  border-radius: 10px;
+}
+
+.scrollDownHint {
+  position: absolute;
+  bottom: 35px;
+  left: 50px;
+  z-index: 20;
+}
+
+.scrollDownHint a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+
+.scrollDownHint a:hover {
+  color: var(--secondary);
+}
+
+@media (max-width: 1024px) {
+  .heroLayout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .highlightsColumn {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroLayout {
+    padding-top: 100px;
+    text-align: center;
+  }
+
+  .content {
+    margin: 0 auto;
+  }
+
+  .heroTitle {
+    font-size: 2.2rem;
+  }
+
+  .heroDescription {
+    font-size: 1rem;
+    margin-bottom: 28px;
+  }
+
+  .ctaGroup {
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .trustPills {
+    justify-content: center;
+    gap: 12px;
+    font-size: 0.8rem;
+  }
+
+  .controls, .scrollDownHint {
+    display: none;
+  }
+}

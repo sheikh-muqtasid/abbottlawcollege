@@ -1,0 +1,163 @@
+.eligibility {
+  background-color: var(--bg-light);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.tagline {
+  color: var(--secondary);
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.contentSide h2 {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 25px;
+}
+
+.contentSide p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 40px;
+}
+
+.latNotice {
+  display: flex;
+  gap: 20px;
+  background-color: var(--white);
+  padding: 30px;
+  border-radius: 12px;
+  border-left: 5px solid var(--secondary);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.latNotice svg {
+  color: var(--secondary);
+  flex-shrink: 0;
+}
+
+.latNotice h4 {
+  font-size: 1.2rem;
+  color: var(--primary);
+  margin-bottom: 5px;
+}
+
+.latNotice p {
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+.cardsSide {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.card {
+  background-color: var(--white);
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border);
+}
+
+.card h3 {
+  font-size: 1.6rem;
+  color: var(--primary);
+  margin-bottom: 25px;
+  font-family: var(--font-heading);
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+}
+
+.list li {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 18px;
+  color: var(--text-main);
+  font-size: 1.05rem;
+}
+
+.list li svg {
+  color: var(--secondary);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+@media (max-width: 992px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+}
+
+.latFormSection {
+  margin-top: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--white);
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border);
+  gap: 30px;
+}
+
+.latFormContent h3 {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 10px;
+  font-family: var(--font-heading);
+}
+
+.latFormContent p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.latBtn {
+  background-color: var(--secondary);
+  color: var(--white);
+  padding: 15px 40px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.latBtn:hover {
+  background-color: var(--secondary-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(197, 160, 89, 0.3);
+}
+
+@media (max-width: 768px) {
+  .latFormSection {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px;
+  }
+  
+  .latBtn {
+    width: 100%;
+  }
+}
